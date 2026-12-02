@@ -43,6 +43,9 @@ def _redact(text: str, secret: str) -> str:
 
 RETRIES = 3
 RETRY_WAIT_S = 5.0
+# AirNow's gateway answers 504 when it is slow (30 Nov and 2 Dec 2026 runs failed on one),
+# and 429/5xx in general mean "try again". A 4xx such as a bad key never gets better.
+RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
 
 
 def fetch_window(api_key: str, start: pd.Timestamp, end: pd.Timestamp, bbox: str = US_BBOX, timeout: float = 60, sleep=time.sleep) -> list[dict]:
@@ -67,6 +70,9 @@ def fetch_window(api_key: str, start: pd.Timestamp, end: pd.Timestamp, bbox: str
             break
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8", "replace")[:300] if e.fp else ""
+            if e.code in RETRY_STATUSES and attempt < RETRIES:
+                sleep(RETRY_WAIT_S * attempt)
+                continue
             raise RuntimeError(_redact(f"AirNow HTTP {e.code} for {params['startDate']}..{params['endDate']}: {detail}", api_key)) from None
         except (TimeoutError, urllib.error.URLError) as e:
             # A slow or dropped connection is the usual reason an hourly run fails; try again.

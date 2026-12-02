@@ -231,3 +231,39 @@ def test_an_http_error_is_not_retried(monkeypatch):
     with pytest.raises(RuntimeError):
         airnow.fetch_window("k", NOW - pd.Timedelta(hours=1), NOW, sleep=lambda s: pytest.fail("slept"))
     assert len(calls) == 1
+
+
+@pytest.mark.parametrize("status", [429, 500, 502, 503, 504])
+def test_a_gateway_error_is_retried_and_then_succeeds(monkeypatch, status):
+    """The 30 Nov and 2 Dec hourly runs failed on one AirNow 504."""
+    import io as _io
+    import urllib.error
+
+    calls, waits = [], []
+
+    def flaky(req, timeout):
+        calls.append(1)
+        if len(calls) < 3:
+            raise urllib.error.HTTPError(req.full_url, status, "Gateway Time-out", {}, _io.BytesIO(b"<html>"))
+        return _Reply("[]")
+
+    monkeypatch.setattr(airnow.urllib.request, "urlopen", flaky)
+    assert airnow.fetch_window("k", NOW - pd.Timedelta(hours=1), NOW, sleep=waits.append) == []
+    assert len(calls) == 3 and waits == [airnow.RETRY_WAIT_S, 2 * airnow.RETRY_WAIT_S]
+
+
+def test_a_gateway_error_that_persists_fails_without_the_key(monkeypatch):
+    import io as _io
+    import urllib.error
+
+    calls = []
+
+    def down(req, timeout):
+        calls.append(1)
+        raise urllib.error.HTTPError(req.full_url, 504, "Gateway Time-out", {}, _io.BytesIO(b"key SECRET123"))
+
+    monkeypatch.setattr(airnow.urllib.request, "urlopen", down)
+    with pytest.raises(RuntimeError) as e:
+        airnow.fetch_window("SECRET123", NOW - pd.Timedelta(hours=1), NOW, sleep=lambda s: None)
+    assert len(calls) == airnow.RETRIES
+    assert "HTTP 504" in str(e.value) and "SECRET123" not in str(e.value)
