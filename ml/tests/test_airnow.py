@@ -252,6 +252,25 @@ def test_a_gateway_error_is_retried_and_then_succeeds(monkeypatch, status):
     assert len(calls) == 3 and waits == [airnow.RETRY_WAIT_S, 2 * airnow.RETRY_WAIT_S]
 
 
+@pytest.mark.parametrize(("header", "wait"), [("60", 60.0), ("9999", airnow.MAX_RETRY_AFTER_S), ("soon", airnow.RETRY_WAIT_S), (None, airnow.RETRY_WAIT_S)])
+def test_a_429_waits_for_retry_after_capped(monkeypatch, header, wait):
+    import io as _io
+    import urllib.error
+
+    calls, waits = [], []
+
+    def limited(req, timeout):
+        calls.append(1)
+        if len(calls) == 1:
+            headers = {"Retry-After": header} if header is not None else {}
+            raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", headers, _io.BytesIO(b""))
+        return _Reply("[]")
+
+    monkeypatch.setattr(airnow.urllib.request, "urlopen", limited)
+    assert airnow.fetch_window("k", NOW - pd.Timedelta(hours=1), NOW, sleep=waits.append) == []
+    assert waits == [wait]
+
+
 def test_a_gateway_error_that_persists_fails_without_the_key(monkeypatch):
     import io as _io
     import urllib.error
