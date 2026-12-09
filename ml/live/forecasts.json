@@ -8,7 +8,7 @@
   "numpy": "2.3.3",
   "pandas": "2.3.2"
  },
- "issued_at_utc": "2026-12-09 11:00",
+ "issued_at_utc": "2026-12-09 12:00",
  "data_as_of_utc": "2026-12-09 10:00",
  "interval": "90% split-conformal",
  "horizons_h": [
@@ -19,8 +19,8 @@
  ],
  "units": "ppb",
  "data_contract": {
-  "now_utc": "2026-12-09 11:00",
-  "rows_in": 1191,
+  "now_utc": "2026-12-09 12:00",
+  "rows_in": 1176,
   "rows_out_of_range": 0,
   "stations_ok": [
    "04-013-3002-6",
@@ -821,45 +821,45 @@
   },
   {
    "station": "49-013-7011-1",
-   "issued_at_utc": "2026-12-09 08:00",
+   "issued_at_utc": "2026-12-09 10:00",
    "utc_offset_h": -7,
-   "last_reading_ppb": 8.0,
-   "hours_behind_file_end": 2,
+   "last_reading_ppb": 9.1,
+   "hours_behind_file_end": 0,
    "forecasts": [
     {
      "horizon_h": 1,
-     "target_time_utc": "2026-12-09 09:00",
-     "target_time_local": "2026-12-09 02:00",
-     "no2_ppb": 7.8,
-     "interval90_low_ppb": 2.6,
-     "interval90_high_ppb": 13.1,
+     "target_time_utc": "2026-12-09 11:00",
+     "target_time_local": "2026-12-09 04:00",
+     "no2_ppb": 8.8,
+     "interval90_low_ppb": 3.5,
+     "interval90_high_ppb": 14.0,
      "aqi_category": "Good"
     },
     {
      "horizon_h": 6,
-     "target_time_utc": "2026-12-09 14:00",
-     "target_time_local": "2026-12-09 07:00",
-     "no2_ppb": 10.2,
+     "target_time_utc": "2026-12-09 16:00",
+     "target_time_local": "2026-12-09 09:00",
+     "no2_ppb": 8.8,
      "interval90_low_ppb": 0.0,
-     "interval90_high_ppb": 21.2,
+     "interval90_high_ppb": 19.8,
      "aqi_category": "Good"
     },
     {
      "horizon_h": 12,
-     "target_time_utc": "2026-12-09 20:00",
-     "target_time_local": "2026-12-09 13:00",
-     "no2_ppb": 6.8,
+     "target_time_utc": "2026-12-09 22:00",
+     "target_time_local": "2026-12-09 15:00",
+     "no2_ppb": 6.7,
      "interval90_low_ppb": 0.0,
      "interval90_high_ppb": 19.2,
      "aqi_category": "Good"
     },
     {
      "horizon_h": 24,
-     "target_time_utc": "2026-12-10 08:00",
-     "target_time_local": "2026-12-10 01:00",
-     "no2_ppb": 8.4,
+     "target_time_utc": "2026-12-10 10:00",
+     "target_time_local": "2026-12-10 03:00",
+     "no2_ppb": 7.4,
      "interval90_low_ppb": 0.0,
-     "interval90_high_ppb": 21.3,
+     "interval90_high_ppb": 20.3,
      "aqi_category": "Good"
     }
    ],
