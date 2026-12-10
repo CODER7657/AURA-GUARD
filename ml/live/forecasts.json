@@ -8,7 +8,7 @@
   "numpy": "2.3.3",
   "pandas": "2.3.2"
  },
- "issued_at_utc": "2026-12-10 22:00",
+ "issued_at_utc": "2026-12-10 23:00",
  "data_as_of_utc": "2026-12-10 21:00",
  "interval": "90% split-conformal",
  "horizons_h": [
@@ -19,11 +19,10 @@
  ],
  "units": "ppb",
  "data_contract": {
-  "now_utc": "2026-12-10 22:00",
-  "rows_in": 1197,
+  "now_utc": "2026-12-10 23:00",
+  "rows_in": 1181,
   "rows_out_of_range": 0,
   "stations_ok": [
-   "04-013-3002-6",
    "06-037-0113-1",
    "06-037-2005-1",
    "06-037-4008-1",
@@ -42,7 +41,9 @@
    "49-013-7011-1"
   ],
   "stations_sparse": [],
-  "stations_stale": [],
+  "stations_stale": [
+   "04-013-3002-6"
+  ],
   "stations_missing": [
    "06-065-5001-2",
    "17-031-0119-1",
@@ -51,54 +52,6 @@
   "data_as_of_utc": "2026-12-10 21:00"
  },
  "stations": [
-  {
-   "station": "04-013-3002-6",
-   "issued_at_utc": "2026-12-10 16:00",
-   "utc_offset_h": -7,
-   "last_reading_ppb": 25.0,
-   "hours_behind_file_end": 5,
-   "forecasts": [
-    {
-     "horizon_h": 1,
-     "target_time_utc": "2026-12-10 17:00",
-     "target_time_local": "2026-12-10 10:00",
-     "no2_ppb": 20.4,
-     "interval90_low_ppb": 15.1,
-     "interval90_high_ppb": 25.6,
-     "aqi_category": "Good"
-    },
-    {
-     "horizon_h": 6,
-     "target_time_utc": "2026-12-10 22:00",
-     "target_time_local": "2026-12-10 15:00",
-     "no2_ppb": 15.8,
-     "interval90_low_ppb": 4.8,
-     "interval90_high_ppb": 26.9,
-     "aqi_category": "Good"
-    },
-    {
-     "horizon_h": 12,
-     "target_time_utc": "2026-12-11 04:00",
-     "target_time_local": "2026-12-10 21:00",
-     "no2_ppb": 23.7,
-     "interval90_low_ppb": 11.2,
-     "interval90_high_ppb": 36.1,
-     "aqi_category": "Good"
-    },
-    {
-     "horizon_h": 24,
-     "target_time_utc": "2026-12-11 16:00",
-     "target_time_local": "2026-12-11 09:00",
-     "no2_ppb": 18.9,
-     "interval90_low_ppb": 6.1,
-     "interval90_high_ppb": 31.8,
-     "aqi_category": "Good"
-    }
-   ],
-   "place": "Maricopa, Arizona",
-   "lat": 33.45797,
-   "lon": -112.04659
-  },
   {
    "station": "06-037-0113-1",
    "issued_at_utc": "2026-12-10 21:00",
