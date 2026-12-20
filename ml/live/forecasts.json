@@ -8,7 +8,7 @@
   "numpy": "2.3.3",
   "pandas": "2.3.2"
  },
- "issued_at_utc": "2026-12-20 14:00",
+ "issued_at_utc": "2026-12-20 15:00",
  "data_as_of_utc": "2026-12-20 13:00",
  "interval": "90% split-conformal",
  "horizons_h": [
@@ -19,8 +19,8 @@
  ],
  "units": "ppb",
  "data_contract": {
-  "now_utc": "2026-12-20 14:00",
-  "rows_in": 1146,
+  "now_utc": "2026-12-20 15:00",
+  "rows_in": 1132,
   "rows_out_of_range": 0,
   "stations_ok": [
    "04-013-3002-6",
@@ -782,9 +782,9 @@
      "horizon_h": 1,
      "target_time_utc": "2026-12-20 14:00",
      "target_time_local": "2026-12-20 07:00",
-     "no2_ppb": 11.0,
-     "interval90_low_ppb": 5.7,
-     "interval90_high_ppb": 16.2,
+     "no2_ppb": 10.5,
+     "interval90_low_ppb": 5.3,
+     "interval90_high_ppb": 15.8,
      "aqi_category": "Good"
     },
     {
@@ -802,16 +802,16 @@
      "target_time_local": "2026-12-20 18:00",
      "no2_ppb": 10.1,
      "interval90_low_ppb": 0.0,
-     "interval90_high_ppb": 22.6,
+     "interval90_high_ppb": 22.5,
      "aqi_category": "Good"
     },
     {
      "horizon_h": 24,
      "target_time_utc": "2026-12-21 13:00",
      "target_time_local": "2026-12-21 06:00",
-     "no2_ppb": 12.1,
+     "no2_ppb": 12.8,
      "interval90_low_ppb": 0.0,
-     "interval90_high_ppb": 25.0,
+     "interval90_high_ppb": 25.7,
      "aqi_category": "Good"
     }
    ],
