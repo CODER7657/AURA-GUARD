@@ -8,7 +8,7 @@
   "numpy": "2.3.3",
   "pandas": "2.3.2"
  },
- "issued_at_utc": "2026-12-22 22:00",
+ "issued_at_utc": "2026-12-22 23:00",
  "data_as_of_utc": "2026-12-22 21:00",
  "interval": "90% split-conformal",
  "horizons_h": [
@@ -19,15 +19,14 @@
  ],
  "units": "ppb",
  "data_contract": {
-  "now_utc": "2026-12-22 22:00",
-  "rows_in": 1111,
+  "now_utc": "2026-12-22 23:00",
+  "rows_in": 1095,
   "rows_out_of_range": 0,
   "stations_ok": [
    "04-013-3002-6",
    "06-037-0113-1",
    "06-037-2005-1",
    "06-037-4008-1",
-   "06-059-0007-5",
    "06-071-0026-1",
    "20-133-0003-1",
    "29-095-0034-1",
@@ -41,7 +40,9 @@
    "49-013-7011-1"
   ],
   "stations_sparse": [],
-  "stations_stale": [],
+  "stations_stale": [
+   "06-059-0007-5"
+  ],
   "stations_missing": [
    "06-037-6012-1",
    "06-065-5001-2",
@@ -242,54 +243,6 @@
    "place": "Los Angeles, California",
    "lat": 33.859662,
    "lon": -118.200707
-  },
-  {
-   "station": "06-059-0007-5",
-   "issued_at_utc": "2026-12-22 16:00",
-   "utc_offset_h": -8,
-   "last_reading_ppb": 16.6,
-   "hours_behind_file_end": 5,
-   "forecasts": [
-    {
-     "horizon_h": 1,
-     "target_time_utc": "2026-12-22 17:00",
-     "target_time_local": "2026-12-22 09:00",
-     "no2_ppb": 11.5,
-     "interval90_low_ppb": 6.2,
-     "interval90_high_ppb": 16.7,
-     "aqi_category": "Good"
-    },
-    {
-     "horizon_h": 6,
-     "target_time_utc": "2026-12-22 22:00",
-     "target_time_local": "2026-12-22 14:00",
-     "no2_ppb": 6.0,
-     "interval90_low_ppb": 0.0,
-     "interval90_high_ppb": 17.0,
-     "aqi_category": "Good"
-    },
-    {
-     "horizon_h": 12,
-     "target_time_utc": "2026-12-23 04:00",
-     "target_time_local": "2026-12-22 20:00",
-     "no2_ppb": 14.8,
-     "interval90_low_ppb": 2.4,
-     "interval90_high_ppb": 27.3,
-     "aqi_category": "Good"
-    },
-    {
-     "horizon_h": 24,
-     "target_time_utc": "2026-12-23 16:00",
-     "target_time_local": "2026-12-23 08:00",
-     "no2_ppb": 15.9,
-     "interval90_low_ppb": 3.0,
-     "interval90_high_ppb": 28.8,
-     "aqi_category": "Good"
-    }
-   ],
-   "place": "Orange, California",
-   "lat": 33.83062,
-   "lon": -117.93845
   },
   {
    "station": "06-071-0026-1",
