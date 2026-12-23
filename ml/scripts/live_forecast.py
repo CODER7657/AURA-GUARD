@@ -2,7 +2,7 @@
 
     AIRNOW_API_KEY=... python scripts/live_forecast.py --out live/forecasts.json
 
-Runs hourly in GitHub Actions. It fetches the last 72 hours for the 20 backtest
+Runs hourly in GitHub Actions. It fetches the last 174 hours for the 20 backtest
 stations, applies the data contract (auraguard.airnow.validate), forecasts 1, 6, 12 and
 24 hours ahead with the model in models/no2_gbm.joblib, and writes one JSON file the
 static site reads. The model itself is never retrained here.
@@ -26,7 +26,9 @@ from auraguard import airnow, serve
 from auraguard.features import hourly_grid
 
 ROOT = Path(__file__).resolve().parents[1]
-HISTORY_H = 72
+# The model reads the target hour one week back, counted from each station's last reading,
+# which may itself be MAX_STALENESS_H old. With less history that input is always missing.
+HISTORY_H = 168 + airnow.MAX_STALENESS_H
 
 
 def load_stations() -> pd.DataFrame:

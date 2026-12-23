@@ -12,7 +12,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from auraguard import airnow
+from auraguard import airnow, serve
+from auraguard.features import feature_columns, hourly_grid
 
 ML = Path(__file__).resolve().parents[1]
 STATIONS = pd.DataFrame(json.loads((ML / "models" / "stations.json").read_text(encoding="utf-8"))["stations"])
@@ -133,6 +134,20 @@ def test_build_forecasts_every_healthy_station(bundle):
     assert [f["horizon_h"] for f in first] == doc["horizons_h"]
     for f in first:
         assert f["interval90_low_ppb"] <= f["no2_ppb"] <= f["interval90_high_ppb"]
+
+
+def test_the_fetched_history_fills_every_model_feature():
+    """The model reads the target hour one week back. Fetch too little and that input is
+    always missing live, although the 2025 scores were measured with it."""
+    live = load_script()
+    st = STATIONS["station"].iloc[0]
+    last = NOW - pd.Timedelta(hours=airnow.MAX_STALENESS_H)  # the oldest last reading the contract accepts
+    hours = live.HISTORY_H - airnow.MAX_STALENESS_H + 1
+    grid = hourly_grid(airnow.to_hourly(records(st, hours, end=last), STATIONS))
+    for h in serve.HORIZONS:
+        row = serve.latest_rows(grid, h, {st: 0})
+        missing = [c for c in feature_columns(row) if row[c].isna().any()]
+        assert missing == [], f"{h} h ahead: {missing}"
 
 
 def test_build_returns_none_when_nothing_passes(bundle):

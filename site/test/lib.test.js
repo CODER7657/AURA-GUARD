@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 import {
   ageHours, ageLabel, axisMax, categorySlug, localLabel, notForecast, parseUtc, pct, rowsFor,
-  stateOf, validateDoc,
+  stateOf, targetLabel, validateDoc,
 } from "../lib.js";
 
 const doc = () => ({
@@ -114,4 +114,13 @@ test("score rows tolerate a missing or malformed file", () => {
   assert.deepEqual(scoreRows(null), []);
   assert.deepEqual(scoreRows({ windows: {} }), []);
   assert.ok(SCORE_SOURCE.endsWith("/live-data/ml/live/score.json"));
+});
+
+test("targetLabel says when the forecast hour is already over", () => {
+  const row = { local: "2026-12-23 06:00", utc: "2026-12-23 13:00" };
+  assert.equal(targetLabel(row, new Date("2026-12-23T12:30:00Z")), "Wed 06:00 local");
+  assert.equal(targetLabel(row, new Date("2026-12-23T13:59:00Z")), "Wed 06:00 local"); // still inside the hour
+  assert.equal(targetLabel(row, new Date("2026-12-23T14:00:00Z")), "Wed 06:00 local, already past");
+  assert.equal(targetLabel({ local: "", utc: "" }), "");
+  assert.equal(targetLabel({ local: "2026-12-23 06:00", utc: "" }), "Wed 06:00 local");
 });

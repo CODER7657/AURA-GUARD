@@ -98,6 +98,15 @@ export function localLabel(s) {
   return `${day} ${String(t.getUTCHours()).padStart(2, "0")}:${String(t.getUTCMinutes()).padStart(2, "0")}`;
 }
 
+// A forecast is issued from the station's own last reading, which can be hours old, so a
+// short horizon may point at an hour that has already ended. Say so instead of hiding it.
+export function targetLabel(row, now = new Date()) {
+  const label = localLabel(row.local);
+  if (!label) return "";
+  const hoursSinceStart = ageHours(row.utc, now);
+  return `${label} local${hoursSinceStart != null && hoursSinceStart >= 1 ? ", already past" : ""}`;
+}
+
 export function notForecast(doc) {
   const c = doc.data_contract ?? {};
   return [

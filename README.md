@@ -36,7 +36,7 @@ Method, every number and the limitations: [`ml/README.md`](ml/README.md).
 | Part | Status |
 |---|---|
 | NO₂ forecaster ([`ml/`](ml/README.md)) | **Real.** Gradient boosting trained on EPA AirData hourly NO₂ from 20 monitors, 2024; walk-forward backtest, then checked on all of 2025 |
-| Live NO₂ forecasts ([site](https://aura-guard-live.vercel.app)) | **Real and live.** An hourly GitHub Actions job pulls the last 72 h of AirNow NO₂, applies a data contract (plausible values, at least 12 of the last 24 h, no more than 6 h stale), runs the deployed model and publishes 1/6/12/24 h forecasts with 90% intervals to the `live-data` branch. A static page on Vercel reads that file. AirNow data is preliminary |
+| Live NO₂ forecasts ([site](https://aura-guard-live.vercel.app)) | **Real and live.** An hourly GitHub Actions job pulls the last 174 h of AirNow NO₂ (the model reads one week back), applies a data contract (plausible values, at least 12 of the last 24 h, no more than 6 h stale), runs the deployed model and publishes 1/6/12/24 h forecasts with 90% intervals to the `live-data` branch. A static page on Vercel reads that file. AirNow data is preliminary |
 | Forecast analyst (CLI, `python -m auraguard.agent`) | **Real.** An LLM limited to five forecast tools, with a deterministic grounding check on every answer |
 | Live scoring | **Real.** Every hour the job scores past live forecasts against the readings AirNow later reported, against persistence; the site shows yesterday's MAE per horizon (`ml/live/score.json`). A horizon with fewer than 20 scored forecasts says so instead of claiming a result |
 | Weekly monitoring | **Real.** A GitHub Actions job re-scores the model on the newest public EPA data and fails below fixed thresholds |
@@ -61,8 +61,8 @@ the deployed model, trained on 2024, on a year it never saw.
 
 Mean absolute error, lower is better. Persistence alone scores **R² 0.90** one hour
 ahead, which is why every model here is judged by how much it beats persistence
-rather than by R². Interval coverage is pooled; at the busiest station it is only
-about 80%, because the interval width is shared by all stations.
+rather than by R². Interval coverage is pooled; at the worst station, in Los
+Angeles County, it is only about 80%, because the interval width is shared by all stations.
 
 ![Forecast error by horizon](ml/results/mae_by_horizon.png)
 
@@ -113,7 +113,7 @@ dashed box; everything outside it is deterministic.
 flowchart LR
   AIRDATA[("EPA AirData<br/>hourly NO2 files")] --> TRAIN["deploy_forecaster.py<br/>4 gradient-boosting models<br/>+ conformal intervals"]
   TRAIN --> MODEL[("models/no2_gbm.joblib")]
-  AIRNOW["EPA AirNow<br/>last 72 h"] --> LIVE["live-forecast.yml, hourly<br/>data contract, then forecast"]
+  AIRNOW["EPA AirNow<br/>last 174 h"] --> LIVE["live-forecast.yml, hourly<br/>data contract, then forecast"]
   MODEL --> LIVE
   LIVE --> DATA[("live-data branch<br/>forecasts.json + history")]
   DATA --> SITE["static site<br/>aura-guard-live.vercel.app"]
@@ -180,7 +180,7 @@ not part of what runs. It was removed from this branch and is kept at the tag
 ## Roadmap
 
 1. **Per-station intervals.** Calibrate the 90% interval per station; the shared width
-   under-covers the busiest monitor.
+   under-covers the monitors with the highest NO₂.
 2. **Add NASA TEMPO.** Use TEMPO NO₂ columns (NASA Earthdata) as an extra feature and
    measure whether they improve the backtest.
 3. **More data.** More monitors, more years, and weather inputs (wind, boundary-layer height).
