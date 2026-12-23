@@ -185,7 +185,7 @@
     <div class="card" id="method">
       <h2>Method</h2>
       <p>Gradient boosting, one model per horizon, trained on EPA AirData hourly NO2 for 2024 and checked on all of 2025. At 12 hours its mean absolute error was 3.82 ppb, 33% lower than assuming the next reading equals this one.</p>
-      <p>Intervals are split-conformal: on held-out data, 90% of actual readings fell inside them.</p>
+      <p>Intervals are split-conformal with a nominal 90%. On all of 2025, 93% to 94% of readings fell inside them overall, but only about 80% at the worst monitor.</p>
       <p>Live readings are preliminary and not yet quality-assured by EPA. This is a research forecast, not a health advisory.</p>
     </div>
     <div class="card">
@@ -206,7 +206,7 @@
 </main>
 
 <footer><div class="wrap">
-  Data: U.S. EPA AirNow (preliminary). Forecasts update about 25 minutes past each hour. Built by Pavan Patel. MIT licensed.
+  Data: U.S. EPA AirNow (preliminary). Forecasts update every hour. Built by Pavan Patel. MIT licensed.
 </div></footer>
 
 <script type="module" src="./main.js"></script>

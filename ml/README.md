@@ -84,13 +84,31 @@ and forecasts from each station's last reading in the newest EPA file:
   `hourly_42602_2026.zip`, which runs to 31 March 2026 for most stations and to 30
   April for four. Three stations (Kansas City and St. Louis City, Missouri; Duchesne,
   Utah) have no 2026 data, so they get no forecast.
-- These are real model forecasts but **not live**: they are issued from the last hour
-  EPA has published, and every record says when. A live version needs a reading feed
-  such as AirNow, which needs an API key.
+- That file is **not live**: its forecasts are issued from the last hour in the EPA file,
+  and every record says when. It is what the agent answers from. The live forecasts are
+  separate; see the next section.
 
 The interval is one half-width per horizon for all stations (5.3, 11.0, 12.5 and 12.9
 ppb at 1, 6, 12 and 24 h), set by a December calibration window. That makes it wide at
-quiet rural stations and too narrow at the busiest one; see the next section.
+quiet rural stations and too narrow at the ones with the highest NO₂; see the 2025 check below.
+
+## Live forecasts
+
+`scripts/live_forecast.py` runs the same saved models every hour on EPA AirNow readings
+(`.github/workflows/live-forecast.yml`) and publishes `ml/live/forecasts.json` on the
+`live-data` branch, which the site reads. A station's forecasts are issued from its own last
+reading, which may be up to 6 h old, so its 1 h target can already be over; the site marks
+those.
+
+The job fetches 174 h because the models read the target hour one week back. It used to fetch
+72 h, which left that input always missing. On the 2025 file, blanking it gives:
+
+| Horizon | MAE, full input | MAE, week-back input missing | Improvement on persistence |
+|---|---|---|---|
+| 1 h | 1.71 ppb | 1.72 ppb | 8% → 8% |
+| 6 h | 3.44 ppb | 3.60 ppb | 30% → 27% |
+| 12 h | 3.82 ppb | 4.14 ppb | 33% → 28% |
+| 24 h | 4.01 ppb | 4.39 ppb | 15% → 7% |
 
 ## Out-of-time check: all of 2025
 
@@ -107,7 +125,7 @@ per horizon, 20 stations), with the model trained on 2024 only:
 
 The model keeps its backtest skill a full year later. Pooled, the intervals now
 over-cover (93 to 94% against a nominal 90%) because December's calibration window is
-noisier than most of 2025, while at the busiest Los Angeles station (06-037-4008-1)
+noisier than most of 2025, while at the worst station (06-037-4008-1, Los Angeles)
 only about 80% of outcomes fall inside them. Per-station intervals are the obvious fix
 and are not done yet.
 
@@ -257,10 +275,10 @@ pytest
 
 ## Limitations
 
-- **Not live.** Forecasts are issued from the last hour EPA has published (31 March
-  or 30 April 2026), not from today's readings.
+- **The agent does not use the live forecasts.** It answers from `results/forecasts.json`,
+  issued from the last hour in the EPA file (31 March or 30 April 2026).
 - **Intervals are not per station.** One half-width per horizon over-covers quiet
-  stations and under-covers the busiest one (about 80% in 2025).
+  stations and under-covers those with the highest NO₂ (about 80% at the worst one in 2025).
 - **One training year, 20 monitors, 17 with forecasts.** Busy urban and quiet rural
   sites are mixed; results per station type are not reported separately.
 - **No weather inputs.** Wind and boundary-layer height drive NO₂ and are the most

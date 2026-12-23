@@ -1,7 +1,7 @@
 import {
   SCORE_SOURCE, scoreRows,
-  SOURCE, STALE_AFTER_H, ageHours, ageLabel, axisMax, categorySlug, localLabel, notForecast, pct,
-  rowsFor, stateOf, validateDoc,
+  SOURCE, STALE_AFTER_H, ageHours, ageLabel, axisMax, categorySlug, notForecast, pct,
+  rowsFor, stateOf, targetLabel, validateDoc,
 } from "./lib.js";
 
 const $ = (id) => document.getElementById(id);
@@ -101,7 +101,7 @@ function renderTable(doc) {
         el("div", { class: "axis", "aria-hidden": "true" }, el("span", {}, "0"), el("span", {}, String(max)))),
       el("div", { class: "c-cat", role: "cell" },
         el("span", { class: `cat ${categorySlug(r.category)}` }, r.category || "n/a"),
-        el("span", { class: "when" }, localLabel(r.local) ? `${localLabel(r.local)} local` : "")),
+        el("span", { class: "when" }, targetLabel(r))),
     );
   });
   table.replaceChildren(head, ...out);
@@ -152,6 +152,7 @@ async function load(manual = false) {
     render();
   } catch (e) {
     if (state.doc) {
+      renderStatus(state.doc); // the forecast on screen keeps ageing: update its age and stale notice
       if (manual) showNotice("error", `Could not refresh (${e.message}). Showing the last forecast loaded.`, true);
       return;
     }
