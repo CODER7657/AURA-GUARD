@@ -1,5 +1,5 @@
 {
- "scored_at_utc": "2026-12-24 00:02",
+ "scored_at_utc": "2026-12-24 00:34",
  "method": "Each forecast is compared with the reading AirNow later reported for its target hour; persistence predicts the reading the forecast was issued from.",
  "windows": {
   "yesterday": {
@@ -8,39 +8,39 @@
    "horizons": [
     {
      "horizon_h": 1,
-     "n": 320,
-     "unscored": 24,
-     "mae_ppb": 1.71,
+     "n": 335,
+     "unscored": 9,
+     "mae_ppb": 1.72,
      "persistence_mae_ppb": 1.62,
-     "skill_vs_persistence": -0.057,
+     "skill_vs_persistence": -0.06,
      "interval90_coverage": 0.925
     },
     {
      "horizon_h": 6,
-     "n": 306,
-     "unscored": 31,
-     "mae_ppb": 4.39,
-     "persistence_mae_ppb": 4.87,
-     "skill_vs_persistence": 0.1,
-     "interval90_coverage": 0.866
+     "n": 321,
+     "unscored": 16,
+     "mae_ppb": 4.32,
+     "persistence_mae_ppb": 4.79,
+     "skill_vs_persistence": 0.098,
+     "interval90_coverage": 0.872
     },
     {
      "horizon_h": 12,
-     "n": 302,
-     "unscored": 34,
-     "mae_ppb": 5.73,
-     "persistence_mae_ppb": 5.35,
-     "skill_vs_persistence": -0.071,
-     "interval90_coverage": 0.861
+     "n": 316,
+     "unscored": 20,
+     "mae_ppb": 5.63,
+     "persistence_mae_ppb": 5.4,
+     "skill_vs_persistence": -0.042,
+     "interval90_coverage": 0.864
     },
     {
      "horizon_h": 24,
-     "n": 312,
-     "unscored": 39,
-     "mae_ppb": 6.67,
-     "persistence_mae_ppb": 6.11,
-     "skill_vs_persistence": -0.09,
-     "interval90_coverage": 0.84
+     "n": 327,
+     "unscored": 24,
+     "mae_ppb": 6.59,
+     "persistence_mae_ppb": 6.1,
+     "skill_vs_persistence": -0.08,
+     "interval90_coverage": 0.844
     }
    ]
   },
@@ -50,39 +50,39 @@
    "horizons": [
     {
      "horizon_h": 1,
-     "n": 2432,
-     "unscored": 89,
+     "n": 2447,
+     "unscored": 74,
      "mae_ppb": 2.05,
-     "persistence_mae_ppb": 2.27,
-     "skill_vs_persistence": 0.095,
+     "persistence_mae_ppb": 2.26,
+     "skill_vs_persistence": 0.094,
      "interval90_coverage": 0.898
     },
     {
      "horizon_h": 6,
-     "n": 2370,
-     "unscored": 156,
-     "mae_ppb": 4.45,
-     "persistence_mae_ppb": 6.35,
-     "skill_vs_persistence": 0.299,
-     "interval90_coverage": 0.887
+     "n": 2385,
+     "unscored": 141,
+     "mae_ppb": 4.44,
+     "persistence_mae_ppb": 6.33,
+     "skill_vs_persistence": 0.298,
+     "interval90_coverage": 0.888
     },
     {
      "horizon_h": 12,
-     "n": 2386,
-     "unscored": 155,
-     "mae_ppb": 5.34,
+     "n": 2400,
+     "unscored": 141,
+     "mae_ppb": 5.33,
      "persistence_mae_ppb": 6.67,
-     "skill_vs_persistence": 0.2,
+     "skill_vs_persistence": 0.201,
      "interval90_coverage": 0.889
     },
     {
      "horizon_h": 24,
-     "n": 2432,
-     "unscored": 139,
-     "mae_ppb": 6.02,
+     "n": 2447,
+     "unscored": 124,
+     "mae_ppb": 6.01,
      "persistence_mae_ppb": 6.24,
-     "skill_vs_persistence": 0.036,
-     "interval90_coverage": 0.845
+     "skill_vs_persistence": 0.037,
+     "interval90_coverage": 0.846
     }
    ]
   }
