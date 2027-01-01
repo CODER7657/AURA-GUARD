@@ -8,7 +8,7 @@
   "numpy": "2.3.3",
   "pandas": "2.3.2"
  },
- "issued_at_utc": "2027-01-01 14:00",
+ "issued_at_utc": "2027-01-01 15:00",
  "data_as_of_utc": "2027-01-01 13:00",
  "interval": "90% split-conformal",
  "horizons_h": [
@@ -19,8 +19,8 @@
  ],
  "units": "ppb",
  "data_contract": {
-  "now_utc": "2027-01-01 14:00",
-  "rows_in": 2578,
+  "now_utc": "2027-01-01 15:00",
+  "rows_in": 2563,
   "rows_out_of_range": 0,
   "stations_ok": [
    "04-013-3002-6",
@@ -36,11 +36,12 @@
    "38-017-1004-1",
    "38-025-0004-1",
    "38-053-0002-1",
-   "38-101-0003-1",
-   "49-013-7011-1"
+   "38-101-0003-1"
   ],
   "stations_sparse": [],
-  "stations_stale": [],
+  "stations_stale": [
+   "49-013-7011-1"
+  ],
   "stations_missing": [
    "06-037-6012-1",
    "06-059-0007-5",
@@ -722,54 +723,6 @@
    "place": "Ward, North Dakota",
    "lat": 47.940861,
    "lon": -101.571583
-  },
-  {
-   "station": "49-013-7011-1",
-   "issued_at_utc": "2027-01-01 08:00",
-   "utc_offset_h": -7,
-   "last_reading_ppb": 8.8,
-   "hours_behind_file_end": 5,
-   "forecasts": [
-    {
-     "horizon_h": 1,
-     "target_time_utc": "2027-01-01 09:00",
-     "target_time_local": "2027-01-01 02:00",
-     "no2_ppb": 9.1,
-     "interval90_low_ppb": 3.8,
-     "interval90_high_ppb": 14.3,
-     "aqi_category": "Good"
-    },
-    {
-     "horizon_h": 6,
-     "target_time_utc": "2027-01-01 14:00",
-     "target_time_local": "2027-01-01 07:00",
-     "no2_ppb": 13.2,
-     "interval90_low_ppb": 2.2,
-     "interval90_high_ppb": 24.3,
-     "aqi_category": "Good"
-    },
-    {
-     "horizon_h": 12,
-     "target_time_utc": "2027-01-01 20:00",
-     "target_time_local": "2027-01-01 13:00",
-     "no2_ppb": 10.9,
-     "interval90_low_ppb": 0.0,
-     "interval90_high_ppb": 23.3,
-     "aqi_category": "Good"
-    },
-    {
-     "horizon_h": 24,
-     "target_time_utc": "2027-01-02 08:00",
-     "target_time_local": "2027-01-02 01:00",
-     "no2_ppb": 8.4,
-     "interval90_low_ppb": 0.0,
-     "interval90_high_ppb": 21.3,
-     "aqi_category": "Good"
-    }
-   ],
-   "place": "Duchesne, Utah",
-   "lat": 40.216779,
-   "lon": -110.182742
   }
  ]
 }
